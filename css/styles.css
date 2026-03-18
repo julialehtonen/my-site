@@ -1,0 +1,129 @@
+body {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "header"
+        "nav"
+        "main"
+        "aside"
+        "footer";
+    gap:20px;
+    padding: 20px;
+    background-color: burlywood;
+    color: #4a3728;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+   grid-area: header; 
+}
+nav {
+    grid-area: nav;
+}
+main {
+    grid-area: main;
+}
+aside {
+    grid-area: aside;
+}
+footer {
+    grid-area: footer;
+}
+
+header, 
+nav, 
+main, 
+aside, 
+footer {
+    display: grid;
+    place-content: start center;
+    text-align: center;
+    background-color: bisque;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #d6bc9d;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    width: 100%;
+}
+
+nav a {
+    display: grid;
+    place-items: center;
+    padding: 15px;
+    background-color: burlywood;
+    color: #582f0e;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    border: 1px solid #d6bc9d;
+}
+
+nav a:hover {
+    background-color: #582f0e;
+    color: bisque;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: #582f0e;
+    margin-top: 0;
+}
+
+aside ul {
+    list-style-position: inside;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+}
+
+.ohjelma-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.kortti {
+    background-color: burlywood;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #d6bc9d;
+    text-align: center;
+}
+
+/* Tietokone: kolme saraketta */
+@media(min-width: 800px) {
+    body {
+        grid-template-columns: 200px 1fr 250px;
+        grid-template-areas:
+            "header header header"
+            "nav main aside"
+            "footer footer footer";
+    }
+
+    nav a {
+        padding: 10px;
+    }
+
+    nav ul {
+        grid-template-columns: 1fr;
+    }
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
